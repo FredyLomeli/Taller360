@@ -141,7 +141,7 @@ test('production print report includes special notes and sample specifications',
 
     $sale = Sale::factory()->create([
         'stage' => 'produccion',
-        'promised_date' => now()->addDays(3)->format('Y-m-d')
+        'promised_date' => now()->endOfWeek()->format('Y-m-d')
     ]);
 
     SaleDetail::create([
@@ -241,7 +241,7 @@ test('production print report excludes unused colors with zero demand and zero p
 
     $sale = Sale::factory()->create([
         'stage' => 'produccion',
-        'promised_date' => now()->addDays(2)->format('Y-m-d')
+        'promised_date' => now()->endOfWeek()->format('Y-m-d')
     ]);
 
     SaleDetail::create([
