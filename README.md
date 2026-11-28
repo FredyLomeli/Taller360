@@ -1,6 +1,6 @@
 # 🛋️ TALLER 360 — Sistema POS Mueblería
 
-![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![Vue 3](https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)
 ![Inertia.js](https://img.shields.io/badge/Inertia.js-7855FA?style=for-the-badge&logo=inertia&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
@@ -134,7 +134,7 @@ Submenú en Embarques (`role:admin,inventario,supervisor`) para registrar devolu
 ## 🛠️ Instalación
 
 ### Requisitos
-PHP 8.2+, Node.js 18+, MySQL/MariaDB
+PHP 8.3+, Node.js 20+, MySQL/MariaDB
 
 ### Desarrollo Local
 ```bash
@@ -148,6 +148,14 @@ php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan serve
 npm run dev
+```
+
+### Pruebas Automatizadas (SQLite en memoria)
+> ⚠️ Si la configuración está cacheada (`php artisan optimize`), `tests/TestCase.php` aborta la ejecución para evitar que `RefreshDatabase` opere sobre MySQL. Limpia cachés antes de correr Pest y vuelve a optimizar al finalizar:
+```bash
+php artisan optimize:clear
+./vendor/bin/pest tests/Feature
+php artisan optimize
 ```
 
 ### Producción (Neubox / Hosting Compartido)
@@ -170,7 +178,7 @@ php artisan view:cache
 
 | Capa | Tecnología | Confirmado en |
 |------|-----------|----------------|
-| Backend | Laravel 12.62.0 (PHP 8.2+) | `composer.lock` |
+| Backend | Laravel 13.44.1 (PHP 8.3+) | `composer.lock` |
 | Frontend | Vue 3.4+ (`<script setup>`) | `package.json` |
 | Puente | Inertia.js (`@inertiajs/vue3` 2.x) | `package.json`, sin rutas `/api/` en `routes/web.php` |
 | Build | Vite 7.x + `laravel-vite-plugin` 2.x | `package.json`, `vite.config.js` |

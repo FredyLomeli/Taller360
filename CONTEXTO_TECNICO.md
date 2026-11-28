@@ -459,19 +459,21 @@ El conflicto de versiones se resolvió satisfactoriamente migrando por completo 
 
 | Capa | Tecnología | Confirmado en |
 |------|-----------|-------|
-| Backend | Laravel 12.62.0 (PHP 8.2+) | `composer.lock` |
+| Backend | Laravel 13.44.1 (PHP 8.3+) | `composer.lock` |
 | Frontend | Vue `^3.4.0` (`<script setup>`) | `package.json` |
 | Puente | Inertia.js `@inertiajs/vue3 ^2.0.0` | `package.json`, sin rutas `/api/` en `routes/web.php` |
 | Build | Vite `^7.0.7` + `laravel-vite-plugin ^2.0.0` + `@vitejs/plugin-vue ^6.0.7` | `package.json`, `vite.config.js` |
 | Estilos | Tailwind CSS `^4.3.3` (+ `@tailwindcss/vite ^4.3.3`, `@tailwindcss/forms ^0.5.3`) — ✅ Corregido 29 oct 2026 (antes decía `^4.0.0`) | `package.json`, `resources/css/app.css`, `vite.config.js` |
 | BD | MySQL / MariaDB InnoDB | migraciones |
-| PDFs | barryvdh/laravel-dompdf 3.1.2 (dompdf/dompdf 3.1.5) | `composer.lock`, confirmado exacto |
+| PDFs | barryvdh/laravel-dompdf 3.1.2 (dompdf/dompdf 3.1.6) | `composer.lock`, confirmado exacto |
 | Firma Digital | vue-signature-pad `^3.0.2` | `package.json`, `Sales/Create.vue` |
 | Alertas | sweetalert2 `^11.26.17` | `package.json` |
 | Utilidades JS | lodash `^4.17.21` | `package.json` |
 | Hosting objetivo | Neubox (Hosting Compartido / cPanel) | `.env` de producción documentado en README |
 
 > ~~`vite.config.js` confirmado: solo registra los plugins `laravel()` ... y `vue()` ... No incluye el plugin de Tailwind v4 — consistente con que el proyecto corre en v3 vía PostCSS.~~ **✅ Corregido 29 oct 2026 (nota obsoleta, contradecía la sección "Tailwind CSS v4 — Migración Completada"):** `vite.config.js` real registra `laravel()` (con `resources/css/app.css` y `resources/js/app.js`, `refresh: true`), **`tailwindcss()` (import de `@tailwindcss/vite`)** y `vue()` (con `transformAssetUrls`). `app.css` usa `@import "tailwindcss"` y `@plugin "@tailwindcss/forms"`. No existen `tailwind.config.js` ni `postcss.config.js`. El proyecto corre en **Tailwind v4**.
+
+> **Actualización de Stack y Blindaje de Tests (27 nov 2026):** El proyecto migró de Laravel 12 a **Laravel 13 (`13.44.1`, PHP `^8.3`)** junto con **Laravel Tinker 3**, **Pest 4** y **PHPUnit 12**, y se eliminaron `laravel-lang/common` y `laravel-lang/publisher` de `require-dev` (las traducciones estáticas permanecen en `lang/` sin dependencias abandonadas). Además, `tests/TestCase.php` verifica que `database.default === 'sqlite'` antes de ejecutar `RefreshDatabase` (requiere `php artisan optimize:clear` previo cuando existe caché de producción, ejecutando `pest tests/Feature` y restaurando `php artisan optimize` al terminar).
 
 > **Arquitectura clave:** Inertia.js conecta Laravel con Vue sin API REST. Los controladores devuelven `Inertia::render('Carpeta/Vista', $datos)`.
 

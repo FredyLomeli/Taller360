@@ -379,6 +379,23 @@ No quedan huecos pendientes de estos 5 — a diferencia de lo que decía `GUIA_R
 
 ---
 
+## ✅ MANTENIMIENTO Y SEGURIDAD — ACTUALIZACIÓN A LARAVEL 13 (COMPLETADO — NOVIEMBRE 2026)
+**Estado:** COMPLETADO Y VALIDADO EN QA (142/142 tests en verde, 0 CVEs en Composer y npm)
+
+### Cambios Realizados:
+1. [x] **Actualización Mayor de Framework y Toolchain (`composer.json`, `composer.lock`):**
+   - Migración de Laravel 12 a **Laravel 13 (`v13.44.1`)** con requisito mínimo **`php: ^8.3`** (contenedor operando en PHP `8.3.37`).
+   - Actualización compatible de **Laravel Tinker (`^3.0` / `v3.2.0`)**, **Pest (`^4.4` / `v4.7.8`)**, **Pest Laravel Plugin (`^4.0` / `v4.1.0`)** y **PHPUnit (`^12.0` / `12.5.33`)**.
+   - Actualización de dependencias menores en Composer y npm (`package-lock.json`) resolviendo todos los CVEs reportados (`composer audit --locked` y `npm audit` en 0 vulnerabilidades).
+2. [x] **Limpieza de Paquetes Abandonados (`require-dev`):**
+   - Desinstalados `laravel-lang/common` y `laravel-lang/publisher` (24 paquetes removidos, incluidos los transitivos abandonados `dragon-code/contracts` y `dragon-code/support`), manteniendo intactos los archivos estáticos de traducción en `lang/`.
+3. [x] **Blindaje de Base de Datos y Estabilidad en Pruebas:**
+   - En `tests/TestCase.php`, sobrescrito `createApplication()` para abortar con `RuntimeException` si `config('database.default') !== 'sqlite'`, impidiendo que `RefreshDatabase` toque MySQL cuando exista caché de configuración (`php artisan optimize`).
+   - En `tests/Feature/PublicCatalogAndPrintReportTest.php`, ajustadas las fechas compromiso de prueba a `now()->endOfWeek()->format('Y-m-d')` para evitar falsos negativos en viernes/fin de semana.
+   - Suite completa validada con SQLite en memoria (`142 tests pasando, 1,006 assertions`).
+
+---
+
 ## 📌 Orden de Dependencias (actualizado 10 nov 2026)
  
  ```
