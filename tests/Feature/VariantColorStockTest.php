@@ -400,7 +400,7 @@ class VariantColorStockTest extends TestCase
             'subtotal' => 5000,
             'status' => 'aprobado',
             'stage' => 'produccion',
-            'promised_date' => now()->addDays(2),
+            'promised_date' => now()->endOfWeek(),
         ]);
 
         SaleDetail::create([

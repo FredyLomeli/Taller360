@@ -395,7 +395,7 @@ class ProductionAndShipmentColorIdTest extends TestCase
             'client_id' => $client->id,
             'user_id' => $admin->id,
             'stage' => 'produccion',
-            'promised_date' => now()->addDays(2)->format('Y-m-d'),
+            'promised_date' => now()->endOfWeek()->format('Y-m-d'),
             'total' => 6000,
         ]);
 
